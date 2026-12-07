@@ -33,15 +33,15 @@ export const portfolio = {
 };
 
 export type PortfolioContent = typeof portfolio;
-// Neutral collection titles until Adem supplies the actual dish names.
+// Dish names as supplied by Adem; descriptions stay empty until he writes them.
 export const photographs: Photograph[] = [
-  { id: 'dish-5', src: dish5.url, title: 'Creation 01', description: '', category: 'Dish' },
-  { id: 'dish-13', src: dish13.url, title: 'Creation 02', description: '', category: 'Dish' },
-  { id: 'dish-3', src: dish3.url, title: 'Creation 03', description: '', category: 'Dish' },
-  { id: 'dish-11', src: dish11.url, title: 'Creation 04', description: '', category: 'Dish' },
-  { id: 'dish-18', src: dish18.url, title: 'Creation 05', description: '', category: 'Dish' },
-  { id: 'dish-2', src: dish2.url, title: 'Creation 06', description: '', category: 'Dish' },
-  { id: 'dish-14', src: dish14.url, title: 'Creation 07', description: '', category: 'Dish' },
+  { id: 'dish-5', src: dish5.url, title: 'Vegetable Tagliatelle', description: '', category: 'Dish' },
+  { id: 'dish-13', src: dish13.url, title: 'Creamy Avocado Dip', description: '', category: 'Dish' },
+  { id: 'dish-3', src: dish3.url, title: 'Creamy Mashed Potatoes', description: '', category: 'Dish' },
+  { id: 'dish-11', src: dish11.url, title: 'Sautéed Shrimp', description: '', category: 'Dish' },
+  { id: 'dish-18', src: dish18.url, title: 'Beef Fillet with Ratatouille', description: '', category: 'Dish' },
+  { id: 'dish-2', src: dish2.url, title: 'Couscous with Chicken', description: '', category: 'Dish' },
+  { id: 'dish-14', src: dish14.url, title: 'Couscous with Chicken', description: '', category: 'Dish' },
   { id: 'portrait', src: portrait.url, title: 'Adem Jmel — portrait', description: '', category: 'Portrait' },
   { id: 'portrait-2', src: portrait2.url, title: 'Adem Jmel — by the sea', description: '', category: 'Portrait' },
   { id: 'behind-scenes-1', src: behindScenes.url, title: 'Behind the scenes', description: '', category: 'Process' },

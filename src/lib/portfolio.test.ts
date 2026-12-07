@@ -12,6 +12,17 @@ describe('Authentic portfolio content', () => {
     expect(photographs.map(photo => photo.id)).toEqual(['dish-5', 'dish-13', 'dish-3', 'dish-11', 'dish-18', 'dish-2', 'dish-14', 'portrait', 'portrait-2', 'behind-scenes-1']);
     expect(photographs.every(photo => photo.src.startsWith('/__l5e/assets-v1/'))).toBe(true);
   });
+  it('names the seven dishes exactly as Adem supplied them', () => {
+    expect(photographs.filter(photo => photo.category === 'Dish').map(photo => photo.title)).toEqual([
+      'Vegetable Tagliatelle',
+      'Creamy Avocado Dip',
+      'Creamy Mashed Potatoes',
+      'Sautéed Shrimp',
+      'Beef Fillet with Ratatouille',
+      'Couscous with Chicken',
+      'Couscous with Chicken',
+    ]);
+  });
   it('places seven dishes, two portraits and one process photograph in their collections', () => {
     expect(photographs.filter(photo => photo.category === 'Dish')).toHaveLength(7);
     expect(photographs.filter(photo => photo.category === 'Portrait')).toHaveLength(2);
