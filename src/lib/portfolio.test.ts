@@ -9,6 +9,12 @@ describe('Authentic portfolio content', () => {
     expect([portfolio.email, portfolio.instagram, portfolio.whatsapp]).toEqual(['', '', '']);
   });
   it('does not substitute stock or generated photographs for real work', () => {
-    expect(photographs).toEqual([]);
+    expect(photographs.map(photo => photo.id)).toEqual(['dish-5', 'dish-13', 'dish-3', 'dish-11', 'dish-18', 'dish-2', 'dish-14', 'portrait', 'portrait-2', 'behind-scenes-1']);
+    expect(photographs.every(photo => photo.src.startsWith('/__l5e/assets-v1/'))).toBe(true);
+  });
+  it('places seven dishes, two portraits and one process photograph in their collections', () => {
+    expect(photographs.filter(photo => photo.category === 'Dish')).toHaveLength(7);
+    expect(photographs.filter(photo => photo.category === 'Portrait')).toHaveLength(2);
+    expect(photographs.filter(photo => photo.category === 'Process')).toHaveLength(1);
   });
 });
