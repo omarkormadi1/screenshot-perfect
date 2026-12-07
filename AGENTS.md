@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep verified portfolio content and photo records in `src/lib/portfolio.ts`; this separates factual content from presentation and avoids invented credentials.
+- Keep the scroll journey at `/` with section anchors; the brief explicitly requires one continuous immersive website.
+- Dynamically load the R3F composition behind ClientOnly; the editorial content must remain server-rendered and independent of WebGL.
+- Keep all visual tokens, including 3D material colors, in `src/styles.css`; the scene reads resolved CSS colors after mounting.
+- Content edits and photo previews are session-only until a storage service is requested; never present them as published or permanent changes.
