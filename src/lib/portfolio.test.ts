@@ -5,8 +5,10 @@ describe('Authentic portfolio content', () => {
   it('does not fabricate professional history or qualifications', () => {
     expect([portfolio.biography, portfolio.restaurant, portfolio.location, portfolio.position, portfolio.period, portfolio.achievements]).toEqual(['', '', '', '', '', '']);
   });
-  it('does not fabricate contact details', () => {
-    expect([portfolio.email, portfolio.instagram, portfolio.whatsapp]).toEqual(['', '', '']);
+  it('uses only the contact details Adem supplied', () => {
+    expect(portfolio.email).toBe('ademjmel198@gmail.com');
+    expect(portfolio.instagram).toBe('https://www.instagram.com/adem_jmel1/');
+    expect(portfolio.whatsapp).toBe('+21621346674');
   });
   it('does not substitute stock or generated photographs for real work', () => {
     expect(photographs.map(photo => photo.id)).toEqual(['dish-5', 'dish-13', 'dish-3', 'dish-11', 'dish-18', 'dish-2', 'dish-14', 'portrait', 'portrait-2', 'behind-scenes-1']);

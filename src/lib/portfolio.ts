@@ -18,7 +18,7 @@ export type Photograph = {
 };
 
 // Add the chef's verified content and CDN-hosted photographs here.
-// Empty values are deliberate: no career or contact facts are fabricated.
+// Empty career values are deliberate: no professional history is fabricated.
 export const portfolio = {
   biography: '',
   philosophy: '',
@@ -27,9 +27,9 @@ export const portfolio = {
   position: '',
   period: '',
   achievements: '',
-  email: '',
-  instagram: '',
-  whatsapp: '',
+  email: 'ademjmel198@gmail.com',
+  instagram: 'https://www.instagram.com/adem_jmel1/',
+  whatsapp: '+21621346674',
 };
 
 export type PortfolioContent = typeof portfolio;

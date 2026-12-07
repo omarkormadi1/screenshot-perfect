@@ -5,4 +5,9 @@
 - [x] Verify desktop/mobile, navigation, gallery and 3D rendering.
 - [x] Integrate the ten supplied photographs and verify galleries on desktop and mobile.
 - [x] Name the seven dishes with the names Adem supplied.
+- [ ] Rebuild the page as one continuous, phone-first cinematic scroll journey.
+- [ ] Connect the hero, first dish and chef through scroll-driven 3D camera and image transformations.
+- [ ] Turn creations, process and journal into cinematic scroll scenes using Framer Motion.
+- [ ] Add Adem's verified Instagram, email and phone contact actions.
+- [ ] Verify phone and desktop rendering, real photo loading, menus, lightboxes and reduced motion.
 - [ ] Replace the duplicate Couscous with Chicken entry (07) once Adem supplies a different dish.
