@@ -10,4 +10,5 @@
 - [x] Turn creations, process and journal into cinematic scroll scenes using Framer Motion.
 - [x] Add Adem's verified Instagram, email and phone contact actions.
 - [x] Verify phone and desktop rendering, real photo loading, menus, lightboxes, reduced motion and WebGL fallback.
-- [ ] Replace the duplicate Couscous with Chicken entry (07) once Adem supplies a different dish.
+- [x] Replace the duplicate Couscous with Chicken entry (06) with Stuffed Fish with Creamy Risotto.
+- [x] Rename the mashed potatoes plate to Duck Fillet with Creamy Mashed Potatoes.
