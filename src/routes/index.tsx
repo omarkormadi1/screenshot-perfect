@@ -1,5 +1,5 @@
-import { ClientOnly, createFileRoute } from '@tanstack/react-router';
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createFileRoute } from '@tanstack/react-router';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
 import { useCinematicReducedMotion } from '@/hooks/use-cinematic-reduced-motion';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Instagram, Mail, Menu, MessageCircle, Pencil, Phone, Plus, X } from 'lucide-react';
@@ -10,7 +10,6 @@ import { VisualJournal } from '@/components/gallery/VisualJournal';
 import { PortfolioEditor } from '@/components/layout/PortfolioEditor';
 import { photographs, portfolio, type Photograph, type PortfolioContent } from '@/lib/portfolio';
 
-const CulinaryScene = lazy(() => import('@/components/3d/CulinaryScene'));
 const navigation = [{ label: 'The chef', href: '#chef' }, { label: 'Creations', href: '#creations' }, { label: 'The process', href: '#process' }];
 const processSteps = [
   { title: 'Inspiration', text: 'The beginning of a culinary idea.' },
@@ -29,13 +28,6 @@ export const Route = createFileRoute('/')({
   ] }),
   component: Index,
 });
-
-function SceneFallback() { return <div className="scene-fallback"><div className="fallback-disc"><span>Aj.</span></div></div>; }
-class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  override state = { failed: false };
-  static getDerivedStateFromError() { return { failed: true }; }
-  override render() { return this.state.failed ? <SceneFallback /> : this.props.children; }
-}
 
 function OpeningScene({ photo }: { photo: Photograph | undefined }) {
   const section = useRef<HTMLElement>(null);
@@ -163,26 +155,22 @@ function Index() {
   const [journalIndex, setJournalIndex] = useState<number | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const journey = useRef<HTMLElement>(null);
-  const visualStory = useRef<HTMLDivElement>(null);
   const hero = useRef<HTMLElement>(null);
   const reduced = useCinematicReducedMotion();
   const photosRef = useRef(photos);
-  const portrait = photos.find(photo => photo.category === 'Portrait');
-  const contactPortrait = photos.filter(photo => photo.category === 'Portrait')[1] ?? portrait;
+  const portrait = photos.find(photo => photo.id === 'portrait');
+  const seasidePortrait = photos.find(photo => photo.id === 'portrait-2') ?? portrait;
   const processPhoto = photos.find(photo => photo.category === 'Process');
   const dishes = photos.filter(photo => photo.category === 'Dish');
   const journalPhoto = journalIndex === null ? undefined : photos[journalIndex];
   const { scrollYProgress: journeyProgress } = useScroll({ target: journey, offset: ['start start', 'end end'] });
   const smoothJourney = useSpring(journeyProgress, { stiffness: 90, damping: 28, mass: 0.35 });
-  const { scrollYProgress: visualProgress } = useScroll({ target: visualStory, offset: ['start start', 'end start'] });
-  const smoothVisual = useSpring(visualProgress, { stiffness: 75, damping: 24, mass: 0.4 });
   const { scrollYProgress: heroProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] });
   const smoothHero = useSpring(heroProgress, { stiffness: 85, damping: 26, mass: 0.35 });
   const heroCopyY = useTransform(smoothHero, [0, 1], [0, -150]);
   const heroCopyScale = useTransform(smoothHero, [0, 1], [1, 0.84]);
   const heroCopyOpacity = useTransform(smoothHero, [0, 0.85], [1, 0]);
   const heroPhotoScale = useTransform(smoothHero, [0, 1], [1.05, 1.3]);
-  const heroPhotoOpacity = useTransform(smoothHero, [0, 1], [0.22, 0.5]);
   const ambientScale = useTransform(smoothJourney, [0, 1], [1, 1.6]);
   const ambientRotate = useTransform(smoothJourney, [0, 1], [0, 35]);
   const progressScale = useTransform(smoothJourney, [0, 1], [0, 1]);
@@ -216,27 +204,25 @@ function Index() {
       {[...navigation, { label: 'The journal', href: '#journal' }, { label: 'Let’s connect', href: '#contact' }].map((item, index) => <motion.a href={item.href} key={item.href} onClick={() => setMenuOpen(false)} initial={reduced ? false : { opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + index * 0.06 }}>{item.label}<ArrowUpRight /></motion.a>)}
     </motion.nav>}</AnimatePresence>
 
-    <div className="visual-story" ref={visualStory}>
-      <SceneBoundary><ClientOnly fallback={<SceneFallback />}><Suspense fallback={<SceneFallback />}><CulinaryScene progress={smoothVisual} /></Suspense></ClientOnly></SceneBoundary>
+    <div className="visual-story">
       <section className="hero" id="top" ref={hero} aria-label="Adem Jmel — Chef and culinary artist">
-        {dishes[0] && <motion.img className="hero-photo" src={dishes[0].src} alt="" style={reduced ? {} : { scale: heroPhotoScale, opacity: heroPhotoOpacity }} />}
+        {portrait && <motion.img className="hero-photo" src={portrait.src} alt={portrait.title} fetchPriority="high" style={reduced ? {} : { scale: heroPhotoScale }} />}
         <div className="hero-shade" />
         <motion.div className="hero-copy" style={reduced ? {} : { y: heroCopyY, scale: heroCopyScale, opacity: heroCopyOpacity }}>
           <motion.p className="hero-kicker eyebrow" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }}>The art of culinary creation</motion.p>
           <h1 className="hero-title"><span className="title-mask"><motion.span initial={reduced ? false : { y: '110%' }} animate={{ y: '0%' }} transition={{ duration: 1.25, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}>ADEM</motion.span></span><span className="title-mask surname"><motion.span initial={reduced ? false : { y: '110%' }} animate={{ y: '0%' }} transition={{ duration: 1.25, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}>JMEL</motion.span></span></h1>
           <motion.div className="hero-intro" initial={reduced ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.85 }}><p>Chef & culinary artist</p><span>A dialogue between instinct,<br />precision, and the unexpected.</span></motion.div>
         </motion.div>
-        <div className="scene-caption"><span>Interactive sculpture</span><span className="text-champagne">Move / Scroll</span></div>
         <div className="hero-footer"><a className="scroll-link" href="#chef"><ArrowDown /><span>Begin the journey</span></a><span className="eyebrow">Crafted with intention.<br /><span className="text-champagne">Created to be felt.</span></span></div>
       </section>
       <OpeningScene photo={dishes[0]} />
-      <ChefChapter portrait={portrait} content={content} />
+      <ChefChapter portrait={seasidePortrait} content={content} />
     </div>
 
     <CulinaryGallery photos={dishes} onAdd={() => setEditorOpen(true)} />
     <ProcessStory photo={processPhoto} />
     <VisualJournal photos={photos} onSelect={setJournalIndex} onAdd={() => setEditorOpen(true)} />
-    <ContactSection portrait={contactPortrait} content={content} onMissing={() => setContactOpen(true)} />
+    <ContactSection portrait={seasidePortrait} content={content} onMissing={() => setContactOpen(true)} />
     <div className="footer-line"><a href="#top" className="monogram" aria-label="Back to the beginning">A<em>j.</em></a><span>Adem Jmel / The art of culinary creation</span><div><Button variant="quiet" size="icon" aria-label="Edit portfolio content" title="Edit portfolio content" onClick={() => setEditorOpen(true)}><Pencil /></Button><Button variant="quiet" size="icon" asChild><a href="#top" title="Back to top" aria-label="Back to top"><ArrowUp /></a></Button></div></div>
 
     <PortfolioEditor open={editorOpen} onOpenChange={setEditorOpen} content={content} onSave={setContent} photos={photos} onPhotos={setPhotos} />
