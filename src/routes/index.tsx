@@ -1,6 +1,7 @@
 import { ClientOnly, createFileRoute } from '@tanstack/react-router';
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
+import { useCinematicReducedMotion } from '@/hooks/use-cinematic-reduced-motion';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Instagram, Mail, Menu, MessageCircle, Pencil, Phone, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
@@ -38,7 +39,7 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
 
 function OpeningScene({ photo }: { photo: Photograph | undefined }) {
   const section = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useCinematicReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
   const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 25, mass: 0.4 });
   const clipPath = useTransform(progress, [0, 0.55, 1], ['inset(26% 14% 25% 14% round 14rem)', 'inset(0% 0% 0% 0% round 0rem)', 'inset(0% 0% 0% 0% round 0rem)']);
@@ -66,7 +67,7 @@ function OpeningScene({ photo }: { photo: Photograph | undefined }) {
 
 function ChefChapter({ portrait, content }: { portrait: Photograph | undefined; content: PortfolioContent }) {
   const section = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useCinematicReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start end', 'end start'] });
   const progress = useSpring(scrollYProgress, { stiffness: 85, damping: 26, mass: 0.35 });
   const portraitY = useTransform(progress, [0, 1], ['-8%', '8%']);
@@ -105,7 +106,7 @@ function ProcessStep({ step, index, progress, reduced }: { step: typeof processS
 
 function ProcessStory({ photo }: { photo: Photograph | undefined }) {
   const section = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useCinematicReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
   const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 25, mass: 0.4 });
   const scale = useTransform(progress, [0, 1], [1.18, 1.02]);
@@ -127,7 +128,7 @@ function ProcessStory({ photo }: { photo: Photograph | undefined }) {
 
 function ContactSection({ portrait, content, onMissing }: { portrait: Photograph | undefined; content: PortfolioContent; onMissing: () => void }) {
   const section = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useCinematicReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start end', 'end end'] });
   const imageY = useTransform(scrollYProgress, [0, 1], ['-10%', '0%']);
   const scale = useTransform(scrollYProgress, [0, 1], [1.14, 1.02]);
@@ -164,7 +165,7 @@ function Index() {
   const journey = useRef<HTMLElement>(null);
   const visualStory = useRef<HTMLDivElement>(null);
   const hero = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useCinematicReducedMotion();
   const photosRef = useRef(photos);
   const portrait = photos.find(photo => photo.category === 'Portrait');
   const contactPortrait = photos.filter(photo => photo.category === 'Portrait')[1] ?? portrait;

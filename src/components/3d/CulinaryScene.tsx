@@ -1,6 +1,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
-import { motion, useMotionValueEvent, useReducedMotion, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useMotionValueEvent, useTransform, type MotionValue } from 'framer-motion';
+import { useCinematicReducedMotion } from '@/hooks/use-cinematic-reduced-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 
@@ -75,13 +76,13 @@ function Composition({ palette, progress, reduced, onReady }: { palette: Palette
     const value = THREE.MathUtils.clamp(progress.get(), 0, 1);
     if (!reduced) time.current += dt;
     const drift = reduced ? 0 : Math.sin(time.current * 0.45) * 0.04;
-    const baseX = mobile ? 0.45 : 2.05;
-    const baseY = mobile ? -1.45 : -0.3;
+    const baseX = mobile ? 0.6 : 2.05;
+    const baseY = mobile ? -1.85 : -0.3;
     group.current.position.x = THREE.MathUtils.damp(group.current.position.x, baseX - value * (mobile ? 1.3 : 2.8), 3.2, dt);
     group.current.position.y = THREE.MathUtils.damp(group.current.position.y, baseY + drift + value * 0.9, 3.2, dt);
     group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, -0.25 + value * Math.PI * 2.2 + pointer.current.x * 0.13, 3, dt);
     group.current.rotation.z = THREE.MathUtils.damp(group.current.rotation.z, -0.12 + value * 0.4 - pointer.current.y * 0.035, 3, dt);
-    const scale = (mobile ? 0.64 : 1) * (1 + Math.sin(value * Math.PI) * 0.3);
+    const scale = (mobile ? 0.56 : 1) * (1 + Math.sin(value * Math.PI) * 0.3);
     group.current.scale.setScalar(THREE.MathUtils.damp(group.current.scale.x, scale, 3, dt));
     camera.position.x = THREE.MathUtils.damp(camera.position.x, value * 1.1, 2.8, dt);
     camera.position.y = THREE.MathUtils.damp(camera.position.y, (mobile ? 7.2 : 6.5) - value * 3.1, 2.8, dt);
@@ -91,7 +92,7 @@ function Composition({ palette, progress, reduced, onReady }: { palette: Palette
   });
 
   return <>
-    <group ref={group} position={[mobile ? 0.45 : 2.05, mobile ? -1.45 : -0.3, 0]} rotation={[0.13, -0.25, -0.12]} scale={mobile ? 0.64 : 1}>
+    <group ref={group} position={[mobile ? 0.6 : 2.05, mobile ? -1.85 : -0.3, 0]} rotation={[0.13, -0.25, -0.12]} scale={mobile ? 0.56 : 1}>
       <mesh castShadow receiveShadow>
         <latheGeometry args={[profile, 80]} />
         <meshPhysicalMaterial color={palette.ceramic} map={texture} roughness={0.28} metalness={0.03} clearcoat={0.4} side={THREE.DoubleSide} />
@@ -125,7 +126,7 @@ function Composition({ palette, progress, reduced, onReady }: { palette: Palette
 }
 
 export default function CulinaryScene({ progress }: { progress: MotionValue<number> }) {
-  const reduced = useReducedMotion();
+  const reduced = useCinematicReducedMotion();
   const [visible, setVisible] = useState(true);
   const [ready, setReady] = useState(false);
   const [palette, setPalette] = useState<Palette | null>(null);

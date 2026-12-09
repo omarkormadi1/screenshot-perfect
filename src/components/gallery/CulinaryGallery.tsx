@@ -1,13 +1,14 @@
 import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useCinematicReducedMotion } from '@/hooks/use-cinematic-reduced-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import type { Photograph } from '@/lib/portfolio';
 
-function DishChapter({ photo, index, onSelect }: { photo: Photograph; index: number; onSelect: () => void }) {
+function DishChapter({ photo, index, total, onSelect }: { photo: Photograph; index: number; total: number; onSelect: () => void }) {
   const chapter = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useCinematicReducedMotion();
   const { scrollYProgress } = useScroll({ target: chapter, offset: ['start end', 'end start'] });
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.35 });
   const imageY = useTransform(progress, [0, 0.5, 1], ['-7%', '0%', '7%']);
@@ -26,7 +27,7 @@ function DishChapter({ photo, index, onSelect }: { photo: Photograph; index: num
     </motion.div>
     <motion.span className="dish-number" aria-hidden="true" style={reduced ? {} : { y: numberY }}>{String(index + 1).padStart(2, '0')}</motion.span>
     <motion.div className="dish-caption" style={reduced ? {} : { y: titleY }}>
-      <span className="eyebrow text-champagne">Creation {String(index + 1).padStart(2, '0')} / {String(7).padStart(2, '0')}</span>
+      <span className="eyebrow text-champagne">Creation {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
       <motion.h3 id={`dish-${photo.id}`} initial={reduced ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.5 }} transition={{ staggerChildren: 0.075 }}>
         {words.map((word, wordIndex) => <span className="word-mask" key={`${word}-${wordIndex}`}><motion.span variants={{ hidden: { y: '110%' }, visible: { y: '0%', transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } }}>{word}&nbsp;</motion.span></span>)}
       </motion.h3>
@@ -36,7 +37,7 @@ function DishChapter({ photo, index, onSelect }: { photo: Photograph; index: num
 }
 
 export function CulinaryGallery({ photos, onAdd }: { photos: Photograph[]; onAdd: () => void }) {
-  const reduced = useReducedMotion();
+  const reduced = useCinematicReducedMotion();
   const touchStart = useRef(0);
   const [selected, setSelected] = useState<number | null>(null);
   const current = selected === null ? undefined : photos[selected];
@@ -51,7 +52,7 @@ export function CulinaryGallery({ photos, onAdd }: { photos: Photograph[]; onAdd
         </motion.h2>
         <div className="creations-note"><p>A study of flavour, texture and form.<br />Scroll to explore each creation.</p><Button variant="quiet" size="icon" title="Add real photographs" aria-label="Add real photographs" onClick={onAdd}><Plus /></Button></div>
       </div>
-      {photos.length ? <div className="dish-sequence">{photos.map((photo, index) => <DishChapter key={photo.id} photo={photo} index={index} onSelect={() => setSelected(index)} />)}</div> : <div className="gallery-empty"><div className="empty-art" aria-hidden="true"><span>01</span></div><div className="empty-note"><div className="eyebrow text-champagne">The culinary collection</div><h3>Every plate. A personal signature.</h3><Button variant="editorial" onClick={onAdd}>Add photographs <Plus /></Button></div></div>}
+      {photos.length ? <div className="dish-sequence">{photos.map((photo, index) => <DishChapter key={photo.id} photo={photo} index={index} total={photos.length} onSelect={() => setSelected(index)} />)}</div> : <div className="gallery-empty"><div className="empty-art" aria-hidden="true"><span>01</span></div><div className="empty-note"><div className="eyebrow text-champagne">The culinary collection</div><h3>Every plate. A personal signature.</h3><Button variant="editorial" onClick={onAdd}>Add photographs <Plus /></Button></div></div>}
     </section>
 
     <Dialog open={selected !== null && Boolean(current)} onOpenChange={open => { if (!open) setSelected(null); }}>

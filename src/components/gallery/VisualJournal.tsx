@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useCinematicReducedMotion } from '@/hooks/use-cinematic-reduced-motion';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Photograph } from '@/lib/portfolio';
@@ -7,7 +8,7 @@ import type { Photograph } from '@/lib/portfolio';
 export function VisualJournal({ photos, onSelect, onAdd }: { photos: Photograph[]; onSelect: (index: number) => void; onAdd: () => void }) {
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useCinematicReducedMotion();
   const [distance, setDistance] = useState(0);
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
   const progress = useSpring(scrollYProgress, { stiffness: 85, damping: 26, mass: 0.4 });
