@@ -12,4 +12,4 @@
 - [x] Verify phone and desktop rendering, real photo loading, menus, lightboxes, reduced motion and WebGL fallback.
 - [x] Replace the duplicate Couscous with Chicken entry (06) with Stuffed Fish with Creamy Risotto.
 - [x] Rename the mashed potatoes plate to Duck Fillet with Creamy Mashed Potatoes.
-- [ ] Replace the opening sculpture with the black-jacket portrait and use the seaside portrait in the chef chapter while retaining it in contact; verify phone and desktop.
+- [x] Replace the opening sculpture with the black-jacket portrait and use the seaside portrait in the chef chapter while retaining it in contact; verify phone and desktop.
