@@ -154,6 +154,8 @@ function Index() {
   const [contactOpen, setContactOpen] = useState(false);
   const [journalIndex, setJournalIndex] = useState<number | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const headerScrollAnchor = useRef(0);
   const journey = useRef<HTMLElement>(null);
   const hero = useRef<HTMLElement>(null);
   const reduced = useCinematicReducedMotion();
@@ -164,6 +166,7 @@ function Index() {
   const dishes = photos.filter(photo => photo.category === 'Dish');
   const journalPhoto = journalIndex === null ? undefined : photos[journalIndex];
   const { scrollYProgress: journeyProgress } = useScroll({ target: journey, offset: ['start start', 'end end'] });
+  const { scrollY } = useScroll();
   const smoothJourney = useSpring(journeyProgress, { stiffness: 90, damping: 28, mass: 0.35 });
   const { scrollYProgress: heroProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] });
   const smoothHero = useSpring(heroProgress, { stiffness: 85, damping: 26, mass: 0.35 });
@@ -174,7 +177,21 @@ function Index() {
   const ambientScale = useTransform(smoothJourney, [0, 1], [1, 1.6]);
   const ambientRotate = useTransform(smoothJourney, [0, 1], [0, 35]);
   const progressScale = useTransform(smoothJourney, [0, 1], [0, 1]);
-  useMotionValueEvent(journeyProgress, 'change', latest => setScrolled(latest > 0.002));
+  useMotionValueEvent(scrollY, 'change', latest => {
+    const position = Math.max(0, latest);
+    setScrolled(position > 64);
+    if (position <= 64) {
+      setHeaderHidden(false);
+      headerScrollAnchor.current = position;
+      return;
+    }
+    const distance = position - headerScrollAnchor.current;
+    // Accumulate small movements so touch scrolling works without jitter.
+    if (Math.abs(distance) >= 12) {
+      setHeaderHidden(distance > 0);
+      headerScrollAnchor.current = position;
+    }
+  });
 
   const changeJournal = (direction: number) => setJournalIndex(value => value === null || !photos.length ? null : (value + direction + photos.length) % photos.length);
   useEffect(() => {
@@ -192,7 +209,7 @@ function Index() {
     <a className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-background focus:p-4" href="#chef">Skip to content</a>
     <motion.div className="ambient" aria-hidden="true" style={reduced ? {} : { scale: ambientScale, rotate: ambientRotate }} />
     <motion.div className="scroll-progress" style={{ scaleX: progressScale }} />
-    <header className={`site-header ${scrolled ? 'site-header-scrolled' : ''}`}>
+    <header className={`site-header ${scrolled ? 'site-header-scrolled' : ''} ${headerHidden && !menuOpen ? 'site-header-hidden' : ''}`}>
       <a href="#top" className="monogram" aria-label="Adem Jmel home">A<em>j.</em></a>
       <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(item => <a className="nav-link" href={item.href} key={item.href}>{item.label}</a>)}</nav>
       <Button variant="outline" className="header-contact" asChild><a href="#contact">Let’s connect <ArrowUpRight /></a></Button>

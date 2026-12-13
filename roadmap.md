@@ -13,3 +13,4 @@
 - [x] Replace the duplicate Couscous with Chicken entry (06) with Stuffed Fish with Creamy Risotto.
 - [x] Rename the mashed potatoes plate to Duck Fillet with Creamy Mashed Potatoes.
 - [x] Replace the opening sculpture with the black-jacket portrait and use the seaside portrait in the chef chapter while retaining it in contact; verify phone and desktop.
+- [x] Make the header transparent at the top and hide on downward scrolling; verified upward return, menus, keyboard access and reduced motion on phone and desktop.

@@ -36,3 +36,4 @@ use the editor.
 - Keep the opening portrait photographic rather than mounting the retained R3F composition; this preserves the requested portrait-first entrance without WebGL overhead.
 - Keep all visual tokens, including 3D material colors, in `src/styles.css`; the scene reads resolved CSS colors after mounting.
 - Content edits and photo previews are session-only until a storage service is requested; never present them as published or permanent changes.
+- Keep the header transparent at the top and direction-aware with a small scroll threshold; reveal it on upward scrolling or keyboard focus to preserve navigation without covering photographs.
